@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Minimal Tomcat 10.1 configuration used by run.bat (CATALINA_BASE = the "tomcat" folder).
+     campus.port is passed by run.bat (-Dcampus.port=8080). -->
+<Server port="-1">
+  <Service name="Catalina">
+    <!-- Listens on this computer only. Change address="0.0.0.0" to allow other computers (use HTTPS in front!). -->
+    <Connector port="${campus.port}" address="127.0.0.1" protocol="HTTP/1.1"
+               connectionTimeout="20000" maxPostSize="2097152" maxParameterCount="2000"
+               server="CampusReview" xpoweredBy="false" />
+    <Engine name="Catalina" defaultHost="localhost">
+      <Host name="localhost" appBase="webapps" unpackWARs="false" autoDeploy="false" deployOnStartup="false">
+        <Valve className="org.apache.catalina.valves.ErrorReportValve" showReport="false" showServerInfo="false" />
+        <Context path="" docBase="${catalina.base}/../webapp" reloadable="false" />
+      </Host>
+    </Engine>
+  </Service>
+</Server>

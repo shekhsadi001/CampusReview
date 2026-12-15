@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'none'">
+<meta name="robots" content="noindex">
+<title>Forgot password - CampusReview</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/common.js" defer></script>
+<script src="js/auth.js" defer></script>
+</head>
+<body data-page="forgot">
+<header class="topbar"><div class="topbar-in">
+  <a class="brand" href="index.html">Campus<span>Review</span></a>
+  <div class="spacer"></div>
+  <div class="userbox" id="userbox"><a class="btn btn-ghost btn-sm" href="login.html">Log in</a></div>
+</div></header>
+<main>
+<div class="auth"><div class="narrow">
+  <div class="card">
+    <h1 id="forgotTitle">Forgot your password?</h1>
+    <div id="flash"></div>
+    <form id="forgotForm">
+      <p class="small muted">Enter the email of your account. If it exists, we send a link to choose a new password.</p>
+      <div class="field"><label for="email">Email</label>
+        <input id="email" name="email" type="email" required maxlength="254" autocomplete="email"></div>
+      <button class="btn" type="submit">Send reset link</button>
+    </form>
+    <form id="resetForm" class="hidden">
+      <p class="small muted">Choose a new password. You will be logged out on all devices.</p>
+      <div class="field"><label for="password">New password</label>
+        <input id="password" name="password" type="password" required minlength="8" maxlength="128" autocomplete="new-password">
+        <div class="hint">At least 8 characters, with a letter and a digit.</div></div>
+      <button class="btn" type="submit">Change password</button>
+    </form>
+    <p class="small muted mt"><a href="login.html">Back to log in</a></p>
+  </div>
+</div></div>
+</main>
+<footer class="footer">CampusReview &middot; Anonymous University Teacher Review System</footer>
+</body>
+</html>

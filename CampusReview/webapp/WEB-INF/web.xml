@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
+  <display-name>CampusReview</display-name>
+
+  <!-- Starts database + scheduler at Tomcat start-up (a listener, not a servlet). -->
+  <listener><listener-class>com.campusreview.AppListener</listener-class></listener>
+
+  <welcome-file-list><welcome-file>index.html</welcome-file></welcome-file-list>
+
+  <!-- Security headers for every response: Tomcat's own built-in filter (no code of ours). -->
+  <filter>
+    <filter-name>httpHeaderSecurity</filter-name>
+    <filter-class>org.apache.catalina.filters.HttpHeaderSecurityFilter</filter-class>
+    <init-param><param-name>hstsEnabled</param-name><param-value>false</param-value></init-param>
+    <init-param><param-name>antiClickJackingEnabled</param-name><param-value>true</param-value></init-param>
+    <init-param><param-name>antiClickJackingOption</param-name><param-value>DENY</param-value></init-param>
+    <init-param><param-name>blockContentTypeSniffingEnabled</param-name><param-value>true</param-value></init-param>
+    <async-supported>true</async-supported>
+  </filter>
+  <filter-mapping><filter-name>httpHeaderSecurity</filter-name><url-pattern>/*</url-pattern></filter-mapping>
+
+  <!-- We manage sessions ourselves (database-backed, own cookie). Tomcat must not create any. -->
+  <session-config><session-timeout>1</session-timeout><cookie-config><http-only>true</http-only></cookie-config></session-config>
+
+  <!-- Friendly static page for errors: no details are leaked. -->
+  <error-page><error-code>403</error-code><location>/error.html</location></error-page>
+  <error-page><error-code>404</error-code><location>/error.html</location></error-page>
+  <error-page><error-code>500</error-code><location>/error.html</location></error-page>
+  <error-page><exception-type>java.lang.Throwable</exception-type><location>/error.html</location></error-page>
+
+  <jsp-config>
+    <jsp-property-group>
+      <url-pattern>*.jsp</url-pattern>
+      <page-encoding>UTF-8</page-encoding>
+      <trim-directive-whitespaces>true</trim-directive-whitespaces>
+    </jsp-property-group>
+  </jsp-config>
+</web-app>

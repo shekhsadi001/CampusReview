@@ -1,6 +1,4 @@
-FROM tomcat:9.0-jdk17
-COPY webapp/* /usr/local/tomcat/webapps/ROOT/
-EXPOSE 8080FROM tomcat:10.1-jdk17
+FROM tomcat:10.1-jdk17
 
 # sqlite3 command-line tool (the app talks to the database through it)
 RUN apt-get update \
